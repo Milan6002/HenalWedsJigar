@@ -47,11 +47,6 @@ export default function GallerySection({ photos, lang }) {
                   alt={photo.alt_text || `Wedding memory ${idx + 1}`}
                   loading="lazy"
                 />
-                <div className="gallery-overlay-hint">
-                  <p className="gallery-item-caption">
-                    {photo.caption || 'Click to view'}
-                  </p>
-                </div>
               </div>
             </ScrollReveal>
           ))}

@@ -22,8 +22,8 @@ export default function GalleryPage() {
     setUploading(true);
 
     const result = await addPhoto(file, {
-      caption: caption || file.name.replace(/\.[^/.]+$/, ''),
-      alt_text: altText || 'Wedding memory photo',
+      caption: caption.trim() || null,
+      alt_text: altText.trim() || 'Wedding memory photo',
       display_order: photos.length + 1,
       is_visible: true,
     });

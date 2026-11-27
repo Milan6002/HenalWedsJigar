@@ -47,11 +47,11 @@ export default function Lightbox({ photo, onClose, onPrev, onNext, hasPrev, hasN
 
         <img
           src={photo.public_url}
-          alt={photo.alt_text || photo.caption || 'Wedding celebration photograph'}
+          alt={photo.alt_text || 'Wedding celebration photograph'}
           className="lightbox-img"
         />
 
-        {photo.caption && (
+        {photo.caption && !photo.caption.includes('WhatsApp Image') && !/^\d+[A-Z0-9_-]+$/i.test(photo.caption) && (
           <p className="lightbox-caption-text">{photo.caption}</p>
         )}
 
