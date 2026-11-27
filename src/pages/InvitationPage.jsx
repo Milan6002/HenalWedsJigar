@@ -26,6 +26,7 @@ export default function InvitationPage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [showEnvelope, setShowEnvelope] = useState(true);
   const audioRef = useRef(null);
+  const wasPlayingBeforeHidden = useRef(false);
 
   const { content, loading: contentLoading, isDemo } = useWeddingContent();
   const { events, loading: eventsLoading } = useEvents(true);
@@ -42,10 +43,55 @@ export default function InvitationPage() {
     document.body.style.overflow = '';
   }, [showEnvelope]);
 
+  // Background / Foreground Audio Management:
+  // When browser goes to background, recents, or device is locked, pause music.
+  // When browser comes back to foreground, resume music if it was playing.
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      if (!audioRef.current) return;
+
+      if (document.hidden) {
+        // App / tab sent to background or minimized
+        if (!audioRef.current.paused) {
+          wasPlayingBeforeHidden.current = true;
+          audioRef.current.pause();
+          setIsPlaying(false);
+        }
+      } else {
+        // App / tab returned to foreground
+        if (wasPlayingBeforeHidden.current) {
+          wasPlayingBeforeHidden.current = false;
+          audioRef.current.play().then(() => {
+            setIsPlaying(true);
+          }).catch((err) => {
+            console.warn('Audio auto-resume error on visibility:', err);
+          });
+        }
+      }
+    };
+
+    const handlePageHide = () => {
+      if (audioRef.current && !audioRef.current.paused) {
+        wasPlayingBeforeHidden.current = true;
+        audioRef.current.pause();
+        setIsPlaying(false);
+      }
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
+    };
+  }, []);
+
   // Audio Play / Pause handler
   const handleTogglePlay = () => {
     if (!audioRef.current) return;
     if (isPlaying) {
+      wasPlayingBeforeHidden.current = false;
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
