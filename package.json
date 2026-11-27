@@ -8,7 +8,7 @@
     "build": "vite build && node -e \"const fs=require('fs'); try { fs.copyFileSync('dist/index.html', 'dist/404.html'); } catch(e){}\"",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages-clean && gh-pages -d dist"
+    "deploy": "node scripts/deploy-gh.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
