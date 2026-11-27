@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { createHashRouter, Navigate } from 'react-router-dom';
 import InvitationPage from '../pages/InvitationPage';
 import NotFoundPage from '../pages/NotFoundPage';
 import AdminLoginPage from '../pages/admin/AdminLoginPage';
@@ -11,7 +11,7 @@ import SettingsPage from '../pages/admin/SettingsPage';
 import ProtectedRoute from './ProtectedRoute';
 import AdminLayout from '../components/layout/AdminLayout';
 
-export const router = createBrowserRouter([
+export const router = createHashRouter([
   {
     path: '/',
     element: <InvitationPage />,
@@ -58,6 +58,4 @@ export const router = createBrowserRouter([
     path: '*',
     element: <NotFoundPage />,
   },
-], {
-  basename: import.meta.env.BASE_URL,
-});
+]);
