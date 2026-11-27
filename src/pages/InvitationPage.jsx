@@ -111,14 +111,17 @@ export default function InvitationPage() {
 
   const coupleNames = content ? `${content.couple_name_1} & ${content.couple_name_2}` : 'Henal & Jigar';
   const weddingFormattedDate = formatLongDate(content?.wedding_at, content?.timezone);
+  const musicAudioSrc = content?.music_url?.startsWith('/')
+    ? `${import.meta.env.BASE_URL.replace(/\/$/, '')}${content.music_url}`
+    : content?.music_url;
 
   return (
     <main style={{ position: 'relative', width: '100%', minHeight: '100vh', overflowX: 'hidden' }}>
       {/* Background Wedding Music Audio Element */}
-      {content?.music_url && (
+      {musicAudioSrc && (
         <audio
           ref={audioRef}
-          src={content.music_url}
+          src={musicAudioSrc}
           loop
           preload="auto"
           onPlay={() => setIsPlaying(true)}
