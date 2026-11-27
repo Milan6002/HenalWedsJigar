@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting · Henal & Jigar Wedding Invitation</title>
+    <script>
+      (function() {
+        var pathname = window.location.pathname;
+        var repoName = '/HenalWedsJigar';
+        var relativePath = pathname.indexOf(repoName) === 0 ? pathname.slice(repoName.length) : pathname;
+        if (!relativePath.startsWith('/')) relativePath = '/' + relativePath;
+        var search = window.location.search || '';
+        var hash = window.location.hash || '';
+
+        // Redirect deep subpaths (e.g. /admin/login) to the hash route (/HenalWedsJigar/#/admin/login)
+        if (relativePath && relativePath !== '/') {
+          window.location.replace(repoName + '/#' + relativePath + search + hash);
+        } else {
+          window.location.replace(repoName + '/' + search + hash);
+        }
+      })();
+    </script>
+  </head>
+  <body style="font-family: sans-serif; text-align: center; padding: 50px;">
+    <p>Loading Henal & Jigar Wedding Invitation...</p>
+  </body>
+</html>
