@@ -22,7 +22,7 @@ export default function FamilySection({ lang }) {
           <ScrollReveal animation="fade-up" delay={100}>
             <div className="family-tribute-card">
               <span className="tribute-badge">{t.mosaalPaksh}</span>
-              <div className="tribute-members-list">
+              <div className="tribute-members-list family-tribute-card-body">
                 {t.mosaalList.map((name, i) => (
                   <div key={i}>{name}</div>
                 ))}
@@ -34,7 +34,7 @@ export default function FamilySection({ lang }) {
           <ScrollReveal animation="fade-up" delay={200}>
             <div className="family-tribute-card">
               <span className="tribute-badge">{t.snehdhin}</span>
-              <div className="tribute-members-list">
+              <div className="tribute-members-list family-tribute-card-body">
                 {t.snehdhinList.map((name, i) => (
                   <div key={i}>{name}</div>
                 ))}
@@ -46,33 +46,37 @@ export default function FamilySection({ lang }) {
           <ScrollReveal animation="fade-up" delay={300}>
             <div className="family-tribute-card">
               <span className="tribute-badge">{t.darshanabhilashi}</span>
-              <div className="tribute-members-list" style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--primary-green)', marginBottom: 18 }}>
-                {t.darshanabhilashiName}
-              </div>
+              <div className="family-tribute-card-body" style={{ gap: 18 }}>
+                <div className="tribute-members-list" style={{ fontWeight: 600, fontSize: '1rem', color: 'var(--primary-green)' }}>
+                  {t.darshanabhilashiName}
+                </div>
 
-              <span className="tribute-badge" style={{ marginTop: 8 }}>{t.business}</span>
-              <div className="tribute-members-list" style={{ fontWeight: 600, color: 'var(--primary-green)' }}>
-                {t.businessName}
+                <div style={{ width: '100%' }}>
+                  <span className="tribute-badge" style={{ marginBottom: 12 }}>{t.business}</span>
+                  <div className="tribute-members-list" style={{ fontWeight: 600, color: 'var(--primary-green)' }}>
+                    {t.businessName}
+                  </div>
+                </div>
               </div>
             </div>
           </ScrollReveal>
 
           {/* 4. Nimantrak (Inviters & Contact) */}
           <ScrollReveal animation="fade-up" delay={400} className="full-width" style={{ gridColumn: '1 / -1' }}>
-            <div className="family-tribute-card" style={{ maxWidth: 700, margin: '0 auto', borderColor: 'var(--antique-gold)' }}>
+            <div className="family-tribute-card" style={{ borderColor: 'var(--antique-gold)' }}>
               <span className="tribute-badge">{t.nimantrak}</span>
               <div className="tribute-members-list" style={{ whiteSpace: 'pre-line', fontSize: '1.05rem', fontWeight: 600, color: 'var(--primary-green)' }}>
                 {t.nimantrakNames}
               </div>
 
-              <div style={{ marginTop: 14, fontSize: '0.88rem', color: 'var(--muted-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-                <MapPin size={15} color="var(--antique-gold)" />
-                {t.nimantrakAddress}
+              <div style={{ marginTop: 14, fontSize: '0.88rem', color: 'var(--muted-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <MapPin size={15} color="var(--antique-gold)" style={{ flexShrink: 0 }} />
+                <span>{t.nimantrakAddress}</span>
               </div>
 
-              <div style={{ marginTop: 8, fontSize: '0.92rem', fontWeight: 600, color: 'var(--primary-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-                <Phone size={15} color="var(--antique-gold)" />
-                {t.nimantrakPhone}
+              <div style={{ marginTop: 8, fontSize: '0.92rem', fontWeight: 600, color: 'var(--primary-text)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, flexWrap: 'wrap' }}>
+                <Phone size={15} color="var(--antique-gold)" style={{ flexShrink: 0 }} />
+                <span>{t.nimantrakPhone}</span>
               </div>
             </div>
           </ScrollReveal>
