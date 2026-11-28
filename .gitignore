@@ -24,6 +24,6 @@ dist-ssr
 *.sw?
 
 # Environment files with sensitive credentials
-.env
-.env.local
-.env.*.local
+# .env
+# .env.local
+# .env.*.local
