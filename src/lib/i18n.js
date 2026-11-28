@@ -40,7 +40,7 @@ export const translations = {
       groomTag: 'વરરાજા',
       groomName: 'ચિ. જીગર (CA)',
       groomResidence: 'ગામ - ગળવાવ (હાલ - અમદાવાદ) નિવાસી',
-      groomParents: 'અ.સૌ. રેખાબેન પ્રવિણભાઈ માકડિયા તથા શ્રી પ્રવિણભાઈ અંબાલાલભાઈ માકડિયા ના સુપુત્ર',
+      groomParents: 'અ.સૌ. રેખાબેન પ્રવિણભાઈ માકડિયા તથા શ્રી પ્રવિણભાઈ અંબાવીભાઈ માકડિયા ના સુપુત્ર',
     },
     story: {
       eyebrow: '॥ વિવાહ સંસ્કાર ॥',
@@ -184,7 +184,7 @@ export const translations = {
       groomTag: 'THE GROOM',
       groomName: 'Jigar (CA)',
       groomResidence: 'Native of Galvav (Presently Ahmedabad)',
-      groomParents: 'Son of Mr. Pravinbhai Ambalalbhai Makadiya & Mrs. Rekhaben Pravinbhai Makadiya',
+      groomParents: 'Son of Mr. Pravinbhai Ambavibhai Makadiya & Mrs. Rekhaben Pravinbhai Makadiya',
     },
     story: {
       eyebrow: '॥ VIVAH SANSKAR ॥',
