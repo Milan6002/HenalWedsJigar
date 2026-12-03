@@ -32,8 +32,8 @@ export default function Footer({ content, lang, onReplayEnvelope }) {
 
       <div className="footer-bottom-links">
         <a href="#shlokas">{lang === 'gu' ? 'ટોચ પર જાઓ' : t.backToTop}</a>
-        <span>·</span>
-        <Link to="/admin">{t.adminPortal}</Link>
+        {/* <span>·</span>
+        <Link to="/admin">{t.adminPortal}</Link> */}
       </div>
     </footer>
   );
