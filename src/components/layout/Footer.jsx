@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail } from 'lucide-react';
 import { translations } from '../../lib/i18n';
+import { scrollToSection } from '../../lib/scroll';
 
 export default function Footer({ content, lang, onReplayEnvelope }) {
   const t = translations[lang].footer;
@@ -31,7 +32,7 @@ export default function Footer({ content, lang, onReplayEnvelope }) {
       )}
 
       <div className="footer-bottom-links">
-        <a href="#shlokas">{lang === 'gu' ? 'ટોચ પર જાઓ' : t.backToTop}</a>
+        <a href="#shlokas" onClick={(e) => scrollToSection(e, 'shlokas')}>{lang === 'gu' ? 'ટોચ પર જાઓ' : t.backToTop}</a>
         {/* <span>·</span>
         <Link to="/admin">{t.adminPortal}</Link> */}
       </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, X, Share2, Check, Mail } from 'lucide-react';
 import MusicPlayer from '../common/MusicPlayer';
 import { translations } from '../../lib/i18n';
+import { scrollToSection } from '../../lib/scroll';
 
 export default function Navbar({ initials, lang, setLang, isPlaying, onTogglePlay, enableMusic, onReplayEnvelope }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -36,22 +37,27 @@ export default function Navbar({ initials, lang, setLang, isPlaying, onTogglePla
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleNavClick = (e, id) => {
+    closeMenu();
+    scrollToSection(e, id);
+  };
+
   return (
     <header>
       <nav className="site-nav" aria-label="Main Navigation">
-        <a href="#hero" className="nav-brand" onClick={closeMenu}>
+        <a href="#hero" className="nav-brand" onClick={(e) => handleNavClick(e, 'hero')}>
           {initials || 'H & J'}
         </a>
 
         <div className="nav-links-desktop">
-          <a href="#shlokas">{lang === 'gu' ? 'શ્લોક' : 'Invocations'}</a>
-          <a href="#story">{t.story}</a>
-          <a href="#countdown">{translations[lang].countdown.eyebrow}</a>
-          <a href="#celebrations">{t.celebration}</a>
-          <a href="#tahuko">{lang === 'gu' ? 'ટહૂકો' : 'Tahuko'}</a>
-          <a href="#family">{lang === 'gu' ? 'પરિવાર' : 'Family'}</a>
-          <a href="#venue">{t.venue}</a>
-          <a href="#gallery">{t.gallery}</a>
+          <a href="#shlokas" onClick={(e) => handleNavClick(e, 'shlokas')}>{lang === 'gu' ? 'શ્લોક' : 'Invocations'}</a>
+          <a href="#story" onClick={(e) => handleNavClick(e, 'story')}>{t.story}</a>
+          <a href="#countdown" onClick={(e) => handleNavClick(e, 'countdown')}>{translations[lang].countdown.eyebrow}</a>
+          <a href="#celebrations" onClick={(e) => handleNavClick(e, 'celebrations')}>{t.celebration}</a>
+          <a href="#tahuko" onClick={(e) => handleNavClick(e, 'tahuko')}>{lang === 'gu' ? 'ટહૂકો' : 'Tahuko'}</a>
+          <a href="#family" onClick={(e) => handleNavClick(e, 'family')}>{lang === 'gu' ? 'પરિવાર' : 'Family'}</a>
+          <a href="#venue" onClick={(e) => handleNavClick(e, 'venue')}>{t.venue}</a>
+          <a href="#gallery" onClick={(e) => handleNavClick(e, 'gallery')}>{t.gallery}</a>
         </div>
 
         <div className="nav-actions">
@@ -99,14 +105,14 @@ export default function Navbar({ initials, lang, setLang, isPlaying, onTogglePla
       </nav>
 
       <div className={`mobile-menu-drawer ${menuOpen ? 'open' : ''}`}>
-        <a href="#shlokas" onClick={closeMenu}>{lang === 'gu' ? 'શ્લોક (Invocations)' : 'Invocations'}</a>
-        <a href="#story" onClick={closeMenu}>{t.story}</a>
-        <a href="#countdown" onClick={closeMenu}>{translations[lang].countdown.eyebrow}</a>
-        <a href="#celebrations" onClick={closeMenu}>{t.celebration}</a>
-        <a href="#tahuko" onClick={closeMenu}>{lang === 'gu' ? 'ટહૂકો (Tahuko)' : 'Tahuko'}</a>
-        <a href="#family" onClick={closeMenu}>{lang === 'gu' ? 'પરિવાર (Family Lineage)' : 'Family'}</a>
-        <a href="#venue" onClick={closeMenu}>{t.venue}</a>
-        <a href="#gallery" onClick={closeMenu}>{t.gallery}</a>
+        <a href="#shlokas" onClick={(e) => handleNavClick(e, 'shlokas')}>{lang === 'gu' ? 'શ્લોક (Invocations)' : 'Invocations'}</a>
+        <a href="#story" onClick={(e) => handleNavClick(e, 'story')}>{t.story}</a>
+        <a href="#countdown" onClick={(e) => handleNavClick(e, 'countdown')}>{translations[lang].countdown.eyebrow}</a>
+        <a href="#celebrations" onClick={(e) => handleNavClick(e, 'celebrations')}>{t.celebration}</a>
+        <a href="#tahuko" onClick={(e) => handleNavClick(e, 'tahuko')}>{lang === 'gu' ? 'ટહૂકો (Tahuko)' : 'Tahuko'}</a>
+        <a href="#family" onClick={(e) => handleNavClick(e, 'family')}>{lang === 'gu' ? 'પરિવાર (Family Lineage)' : 'Family'}</a>
+        <a href="#venue" onClick={(e) => handleNavClick(e, 'venue')}>{t.venue}</a>
+        <a href="#gallery" onClick={(e) => handleNavClick(e, 'gallery')}>{t.gallery}</a>
         {onReplayEnvelope && (
           <button
             onClick={() => {

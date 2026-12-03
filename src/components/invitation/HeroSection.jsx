@@ -2,6 +2,7 @@ import ScrollReveal from '../common/ScrollReveal';
 import { ChevronDown, Heart } from 'lucide-react';
 import { getDateParts } from '../../lib/dateTime';
 import { translations } from '../../lib/i18n';
+import { scrollToSection } from '../../lib/scroll';
 
 export default function HeroSection({ content, lang }) {
   const t = translations[lang].hero;
@@ -44,7 +45,11 @@ export default function HeroSection({ content, lang }) {
 
         <ScrollReveal animation="fade-up" delay={500}>
           <div>
-            <a href="#celebrations" className="btn-outline">
+            <a
+              href="#celebrations"
+              className="btn-outline"
+              onClick={(e) => scrollToSection(e, 'celebrations')}
+            >
               {t.explore} <ChevronDown size={15} />
             </a>
           </div>
