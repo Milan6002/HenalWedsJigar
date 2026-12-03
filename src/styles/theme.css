@@ -48,7 +48,7 @@ html {
   font-size: 16px;
   background-color: var(--bg-warm-ivory);
   color: var(--primary-text);
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto !important;
 }
 
@@ -59,7 +59,7 @@ body {
   line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   overflow-y: auto !important;
   min-height: 100vh;
 }

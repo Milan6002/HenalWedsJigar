@@ -162,7 +162,7 @@ export default function InvitationPage() {
     : content?.music_url;
 
   return (
-    <main style={{ position: 'relative', width: '100%', minHeight: '100vh', overflowX: 'hidden' }}>
+    <main style={{ position: 'relative', width: '100%', minHeight: '100vh', overflowX: 'clip', paddingTop: '80px' }}>
       {/* Background Wedding Music Audio Element */}
       {musicAudioSrc && (
         <audio

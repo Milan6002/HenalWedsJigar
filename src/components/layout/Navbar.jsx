@@ -43,7 +43,7 @@ export default function Navbar({ initials, lang, setLang, isPlaying, onTogglePla
   };
 
   return (
-    <header>
+    <header className="site-header">
       <nav className="site-nav" aria-label="Main Navigation">
         <a href="#hero" className="nav-brand" onClick={(e) => handleNavClick(e, 'hero')}>
           {initials || 'H & J'}
